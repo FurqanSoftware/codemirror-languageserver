@@ -52,6 +52,8 @@ const view = new EditorView({
 
 This sets up all built-in features: completion, hover, diagnostics, go-to-definition, document highlight, and rename support.
 
+Diagnostics are provided through a `@codemirror/lint` linter, so they appear alongside the diagnostics of any other linters in the editor.
+
 ## Options
 
 | Option | Type | Description |

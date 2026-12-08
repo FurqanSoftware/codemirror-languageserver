@@ -43,6 +43,7 @@ import { autocompletion } from './completion.js';
 import { documentHighlight } from './highlight.js';
 import { mouseHandler } from './mouse.js';
 import { renameExtension } from './rename.js';
+import { diagnostics } from './diagnostics.js';
 
 interface LanguageServerOptions<
     InitializationOptions = unknown,
@@ -101,6 +102,7 @@ export function languageServerWithTransport<InitializationOptions = unknown>(
         autocompletion(),
         documentHighlight(),
         renameExtension(),
+        diagnostics(),
         keymap.of([...jumpToDefinitionKeymap]),
         mouseHandler(),
     ];
