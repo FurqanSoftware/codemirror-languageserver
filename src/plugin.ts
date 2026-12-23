@@ -793,6 +793,8 @@ export class LanguageServerPlugin implements PluginValue {
         }
 
         const diagnostics = params.diagnostics
+            // Ignore diagnostics that start beyond the document.
+            .filter(({ range }) => range.start.line < this.view.state.doc.lines)
             .map(({ range, message, severity }) => ({
                 from: posToOffset(this.view.state.doc, range.start)!,
                 to: posToOffset(this.view.state.doc, range.end)!,
@@ -806,13 +808,6 @@ export class LanguageServerPlugin implements PluginValue {
                 )[severity!],
                 message: typeof message === 'string' ? message : message.value,
             }))
-            .filter(
-                ({ from, to }) =>
-                    from !== null &&
-                    to !== null &&
-                    from !== undefined &&
-                    to !== undefined,
-            )
             .sort((a, b) => {
                 switch (true) {
                     case a.from < b.from:

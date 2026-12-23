@@ -4,14 +4,12 @@ export function posToOffset(
     doc: Text,
     pos: { line: number; character: number },
 ) {
+    // Positions past the end of a line or of the document stop at that end.
     if (pos.line >= doc.lines) {
-        return;
+        return doc.length;
     }
-    const offset = doc.line(pos.line + 1).from + pos.character;
-    if (offset > doc.length) {
-        return;
-    }
-    return offset;
+    const line = doc.line(pos.line + 1);
+    return Math.min(line.from + pos.character, line.to);
 }
 
 export function offsetToPos(doc: Text, offset: number) {
