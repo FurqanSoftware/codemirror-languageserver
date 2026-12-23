@@ -114,7 +114,8 @@ const highlightPlugin = ViewPlugin.fromClass(
                         highlight.range.start,
                     );
                     const to = posToOffset(view.state.doc, highlight.range.end);
-                    if (from == null || to == null) return null;
+                    // Mark decorations may not be empty.
+                    if (from == null || to == null || from >= to) return null;
                     return decorationForKind(highlight.kind).range(from, to);
                 })
                 .filter((d) => d != null)
