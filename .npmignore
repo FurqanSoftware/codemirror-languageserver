@@ -1,4 +1,5 @@
 src/*
+test/*
 .git*
 .babelrc.json
 rollup.config.js

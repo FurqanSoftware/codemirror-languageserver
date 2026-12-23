@@ -8,6 +8,7 @@
         "prepare": "rollup -c rollup.config.js",
         "typecheck": "tsc --noEmit -p tsconfig.check.json",
         "format:check": "prettier --check src",
+        "test": "npm run prepare && node --test",
         "build:gh-pages": "rollup -c rollup.config.gh-pages.js"
     },
     "author": {
